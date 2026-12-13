@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FantasyLeague.App/FantasyLeague.App.csproj" />
+  <Project Path="FantasyLeague.Core/FantasyLeague.Core.csproj" />
+  <Project Path="FantasyLeague.Tests/FantasyLeague.Tests.csproj" />
+</Solution>
