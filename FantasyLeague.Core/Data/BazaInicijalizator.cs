@@ -2,6 +2,7 @@
 using System.Linq;
 using FantasyLeague.Core.Models;
 using Microsoft.EntityFrameworkCore;
+using FantasyLeague.Core.Services;
 
 namespace FantasyLeague.Core.Data
 {
@@ -16,6 +17,17 @@ namespace FantasyLeague.Core.Data
             if (!db.Igraci.Any())
             {
                 db.Igraci.AddRange(PocetniIgraci());
+                db.SaveChanges();
+            }
+
+            if (!db.Korisnici.Any())
+            {
+                db.Korisnici.Add(new Korisnik
+                {
+                    KorisnickoIme = "admin",
+                    LozinkaHash = LozinkaHasher.Hesiraj("admin123"),
+                    Uloga = Uloga.Admin
+                });
                 db.SaveChanges();
             }
         }
