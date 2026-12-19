@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows;
 using FantasyLeague.App.Services;
+using FantasyLeague.App.Views;
 using FantasyLeague.Core.Data;
 using FantasyLeague.Core.Services;
 using FantasyLeague.Core.ViewModels;
@@ -25,10 +26,30 @@ namespace FantasyLeague.App
                 return;
             }
 
+            PrikaziPrijavu();
+        }
+
+        private void PrikaziPrijavu()
+        {
+            var loginVm = new LoginViewModel(new AuthServis(), Sesija.Instance);
+            var loginProzor = new LoginWindow { DataContext = loginVm };
+
+            loginVm.PrijavaUspesna += () =>
+            {
+                OtvoriGlavniProzor();
+                loginProzor.Close();
+            };
+
+            loginProzor.Show();
+        }
+
+        private void OtvoriGlavniProzor()
+        {
             var igraciVm = new IgraciViewModel(new IgracServis(), new WpfDialogServis());
             igraciVm.Ucitaj();
 
             var prozor = new MainWindow { DataContext = igraciVm };
+            MainWindow = prozor;
             prozor.Show();
         }
     }
