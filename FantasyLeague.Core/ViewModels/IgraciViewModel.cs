@@ -9,20 +9,20 @@ namespace FantasyLeague.Core.ViewModels
 {
     public class IgraciViewModel : BaseViewModel
     {
-        private const string SvePozicije = "Sve pozicije";
-
         private readonly IIgracServis _servis;
         private readonly IDialogServis _dialog;
+        private readonly ISesija _sesija;
         private List<Igrac> _sviIgraci = new();
 
-        public IgraciViewModel(IIgracServis servis, IDialogServis dialog)
+        public IgraciViewModel(IIgracServis servis, IDialogServis dialog, ISesija sesija)
         {
             _servis = servis;
             _dialog = dialog;
+            _sesija = sesija;
 
-            NoviCommand = new RelayCommand(_ => OcistiFormu());
-            SacuvajCommand = new RelayCommand(_ => Sacuvaj(), _ => FormaJePopunjena());
-            ObrisiCommand = new RelayCommand(_ => Obrisi(), _ => IzabraniIgrac != null);
+            NoviCommand = new RelayCommand(_ => OcistiFormu(), _ => MozeDaMenja);
+            SacuvajCommand = new RelayCommand(_ => Sacuvaj(), _ => MozeDaMenja && FormaJePopunjena());
+            ObrisiCommand = new RelayCommand(_ => Obrisi(), _ => MozeDaMenja && IzabraniIgrac != null);
 
             FilterOpcije = new List<string> { SvePozicije };
             FilterOpcije.AddRange(Enum.GetNames(typeof(Pozicija)));
@@ -43,6 +43,13 @@ namespace FantasyLeague.Core.ViewModels
                 }
             }
         }
+
+        public bool MozeDaMenja => _sesija.JeAdmin;
+
+        public string PrijavljenKao =>
+            _sesija.TrenutniKorisnik == null
+                ? string.Empty
+                : $"Prijavljen: {_sesija.TrenutniKorisnik.KorisnickoIme} ({_sesija.TrenutniKorisnik.Uloga})";
 
         private string _pretraga = string.Empty;
         public string Pretraga

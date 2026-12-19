@@ -43,7 +43,10 @@ namespace FantasyLeague.Tests
     {
         private static IgraciViewModel NapraviVm(LazniIgracServis servis, LazniDialogServis dialog)
         {
-            var vm = new IgraciViewModel(servis, dialog);
+            var sesija = new LaznaSesija();
+            sesija.Prijavi(new Korisnik { KorisnickoIme = "admin", Uloga = Uloga.Admin });
+
+            var vm = new IgraciViewModel(servis, dialog, sesija);
             vm.Ucitaj();
             return vm;
         }
@@ -107,6 +110,22 @@ namespace FantasyLeague.Tests
             vm.ObrisiCommand.Execute(null);
 
             Assert.Equal("Igrač ne može da se obriše.", dialog.PoslednjaGreska);
+        }
+
+        [Fact]
+        public void Menadzer_NeMozeDaSacuvaIgraca()
+        {
+            var sesija = new LaznaSesija();
+            sesija.Prijavi(new Korisnik { KorisnickoIme = "marko", Uloga = Uloga.Menadzer });
+            var vm = new IgraciViewModel(new LazniIgracServis(), new LazniDialogServis(), sesija);
+            vm.Ucitaj();
+
+            vm.Ime = "Novi";
+            vm.Prezime = "Igrač";
+            vm.Klub = "TSC";
+
+            Assert.False(vm.MozeDaMenja);
+            Assert.False(vm.SacuvajCommand.CanExecute(null));
         }
     }
 }

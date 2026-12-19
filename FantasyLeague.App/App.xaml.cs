@@ -45,7 +45,7 @@ namespace FantasyLeague.App
 
         private void OtvoriGlavniProzor()
         {
-            var igraciVm = new IgraciViewModel(new IgracServis(), new WpfDialogServis());
+            var igraciVm = new IgraciViewModel(new IgracServis(), new WpfDialogServis(), Sesija.Instance);
             igraciVm.Ucitaj();
 
             var prozor = new MainWindow { DataContext = igraciVm };
