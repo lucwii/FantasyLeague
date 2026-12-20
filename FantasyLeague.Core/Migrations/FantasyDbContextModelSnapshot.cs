@@ -87,6 +87,9 @@ namespace FantasyLeague.Core.Migrations
                     b.Property<DateTime>("Datum")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("Zakljucano")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Broj")
