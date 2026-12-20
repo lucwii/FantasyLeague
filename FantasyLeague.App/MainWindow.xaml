@@ -1,11 +1,50 @@
 ﻿<Window x:Class="FantasyLeague.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:FantasyLeague.App"
         xmlns:views="clr-namespace:FantasyLeague.App.Views"
-        mc:Ignorable="d"
-        Title="Fantasy liga" Height="600" Width="1000">
-    <views:IgraciView/>
+        xmlns:vm="clr-namespace:FantasyLeague.Core.ViewModels;assembly=FantasyLeague.Core"
+        Title="Fantasy liga" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:PocetnaViewModel}">
+            <views:PocetnaView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:IgraciViewModel}">
+            <views:IgraciView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Levi meni -->
+        <DockPanel Background="#F2F4F7">
+            <StackPanel DockPanel.Dock="Top" Margin="16,20,16,16">
+                <TextBlock Text="Fantasy liga" FontSize="18" FontWeight="Bold"/>
+                <TextBlock Text="{Binding KorisnickoIme}" Margin="0,10,0,0"/>
+                <TextBlock Text="{Binding Uloga}" Foreground="Gray"/>
+            </StackPanel>
+
+            <Button DockPanel.Dock="Bottom" Content="Odjavi se"
+                    Command="{Binding OdjavaCommand}" Margin="16" Padding="6"/>
+
+            <ListBox ItemsSource="{Binding Meni}"
+                     SelectedItem="{Binding IzabranaStavka}"
+                     DisplayMemberPath="Naziv"
+                     BorderThickness="0" Background="Transparent"
+                     Margin="8,0" FontSize="14">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="10,8"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+        </DockPanel>
+
+        <ContentControl Grid.Column="1" Content="{Binding TrenutniEkran}"/>
+    </Grid>
 </Window>

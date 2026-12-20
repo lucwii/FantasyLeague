@@ -45,10 +45,19 @@ namespace FantasyLeague.App
 
         private void OtvoriGlavniProzor()
         {
-            var igraciVm = new IgraciViewModel(new IgracServis(), new WpfDialogServis(), Sesija.Instance);
-            igraciVm.Ucitaj();
+            var sesija = Sesija.Instance;
 
-            var prozor = new MainWindow { DataContext = igraciVm };
+            var igraciVm = new IgraciViewModel(new IgracServis(), new WpfDialogServis(), sesija);
+            var mainVm = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraciVm);
+
+            var prozor = new MainWindow { DataContext = mainVm };
+
+            mainVm.OdjavaZatrazena += () =>
+            {
+                PrikaziPrijavu();
+                prozor.Close();
+            };
+
             MainWindow = prozor;
             prozor.Show();
         }
