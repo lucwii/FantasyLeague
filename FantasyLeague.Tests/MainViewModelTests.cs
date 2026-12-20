@@ -12,8 +12,8 @@ namespace FantasyLeague.Tests
             sesija.Prijavi(new Korisnik { KorisnickoIme = "marko", Uloga = uloga });
 
             var igraci = new IgraciViewModel(new LazniIgracServis(), new LazniDialogServis(), sesija);
-            var main = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraci);
-            return (main, igraci, sesija);
+            var kola = new KolaViewModel(new LazniKoloServis(), new LazniDialogServis(), sesija);
+            var main = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraci, kola); return (main, igraci, sesija);
         }
 
         [Fact]
@@ -54,6 +54,16 @@ namespace FantasyLeague.Tests
             var (main, _, _) = Napravi(Uloga.Menadzer);
 
             Assert.Equal("Menadžer", main.Uloga);
+        }
+
+        [Fact]
+        public void Menadzer_NeVidiKolaUMeniju_AAdminVidi()
+        {
+            var (menadzer, _, _) = Napravi(Uloga.Menadzer);
+            var (admin, _, _) = Napravi(Uloga.Admin);
+
+            Assert.DoesNotContain(menadzer.Meni, s => s.Naziv == "Kola i učinak");
+            Assert.Contains(admin.Meni, s => s.Naziv == "Kola i učinak");
         }
     }
 }
