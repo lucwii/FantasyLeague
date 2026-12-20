@@ -19,5 +19,7 @@ namespace FantasyLeague.Core.ViewModels
             OnPropertyChanged(ime);
             return true;
         }
+
+        public virtual void Aktiviraj() { }
     }
 }

@@ -9,6 +9,7 @@ namespace FantasyLeague.Core.ViewModels
 {
     public class IgraciViewModel : BaseViewModel
     {
+        private const string SvePozicije = "Sve pozicije";
         private readonly IIgracServis _servis;
         private readonly IDialogServis _dialog;
         private readonly ISesija _sesija;
@@ -109,6 +110,8 @@ namespace FantasyLeague.Core.ViewModels
         public RelayCommand NoviCommand { get; }
         public RelayCommand SacuvajCommand { get; }
         public RelayCommand ObrisiCommand { get; }
+
+        public override void Aktiviraj() => Ucitaj();
 
         public void Ucitaj()
         {
