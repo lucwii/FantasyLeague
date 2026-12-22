@@ -13,9 +13,6 @@ using System.Windows.Shapes;
 
 namespace FantasyLeague.App.Views
 {
-    /// <summary>
-    /// Interaction logic for IgraciView.xaml
-    /// </summary>
     public partial class IgraciView : UserControl
     {
         public IgraciView()

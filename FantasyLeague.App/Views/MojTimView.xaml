@@ -1,0 +1,77 @@
+﻿<UserControl x:Class="FantasyLeague.App.Views.MojTimView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolUVidljivost"/>
+    </UserControl.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding NazivLige, StringFormat=Moj tim – {0}}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="1" Width="320" HorizontalAlignment="Left"
+                    Visibility="{Binding NemaTim, Converter={StaticResource BoolUVidljivost}}">
+            <TextBlock Text="Još nemaš tim u ovoj ligi. Smisli naziv i napravi ga." TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <TextBlock Text="Naziv tima"/>
+            <TextBox Text="{Binding NazivNovogTima, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,10" Padding="4"/>
+            <Button Content="Napravi tim" Command="{Binding NapraviTimCommand}" Padding="6"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Visibility="{Binding ImaTim, Converter={StaticResource BoolUVidljivost}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Margin="0,0,12,0">
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <TextBlock Text="{Binding Tim.Naziv}" FontSize="16" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding TekstBudzeta}" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding TekstSastava}" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding TekstKapitena}" Foreground="Gray" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="Ukloni iz tima" Command="{Binding UkloniCommand}" Padding="8,4" Margin="0,0,6,0"/>
+                    <Button Content="Postavi za kapitena" Command="{Binding KapitenCommand}" Padding="8,4"/>
+                </StackPanel>
+
+                <DataGrid ItemsSource="{Binding Sastav}" SelectedItem="{Binding IzabranaStavka}"
+                          AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Igrač" Binding="{Binding Igrac.PunoIme}" Width="*"/>
+                        <DataGridTextColumn Header="Poz." Binding="{Binding Igrac.Pozicija}" Width="70"/>
+                        <DataGridTextColumn Header="Klub" Binding="{Binding Igrac.Klub}" Width="*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Igrac.Cena, StringFormat=N1}" Width="55"/>
+                        <DataGridCheckBoxColumn Header="Kapiten" Binding="{Binding JeKapiten}" Width="65"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+
+            <DockPanel Grid.Column="1" Margin="12,0,0,0">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Dostupni igrači" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding FilterOpcije}" SelectedItem="{Binding IzabraniFilter}"
+                              Width="140" Margin="16,0,0,0"/>
+                </StackPanel>
+
+                <Button DockPanel.Dock="Bottom" Content="Dodaj u tim" Command="{Binding DodajCommand}"
+                        HorizontalAlignment="Right" Padding="12,4" Margin="0,10,0,0"/>
+
+                <DataGrid ItemsSource="{Binding DostupniIgraci}" SelectedItem="{Binding IzabraniDostupni}"
+                          AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Igrač" Binding="{Binding PunoIme}" Width="*"/>
+                        <DataGridTextColumn Header="Poz." Binding="{Binding Pozicija}" Width="70"/>
+                        <DataGridTextColumn Header="Klub" Binding="{Binding Klub}" Width="*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N1}" Width="55"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>
