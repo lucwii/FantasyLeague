@@ -7,7 +7,8 @@ namespace FantasyLeague.Core.Models
     {
         public int Id { get; set; }
 
-        [Required, MaxLength(60)]
+        [Required(ErrorMessage = "Naziv tima je obavezan.")]
+        [MaxLength(60, ErrorMessage = "Naziv tima može imati najviše 60 znakova.")]
         public string Naziv { get; set; } = string.Empty;
 
         public int KorisnikId { get; set; }
