@@ -12,8 +12,11 @@ namespace FantasyLeague.Tests
             sesija.Prijavi(new Korisnik { KorisnickoIme = "marko", Uloga = uloga });
 
             var igraci = new IgraciViewModel(new LazniIgracServis(), new LazniDialogServis(), sesija);
+            var mojTim = new MojTimViewModel(new LazniTimServis(new LazniIgracServis().Lista),
+                                             new LazniIgracServis(), new LazniDialogServis(), sesija);
             var kola = new KolaViewModel(new LazniKoloServis(), new LazniDialogServis(), sesija);
-            var main = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraci, kola); return (main, igraci, sesija);
+            var main = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraci, mojTim, kola);
+            return (main, igraci, sesija);
         }
 
         [Fact]
