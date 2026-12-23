@@ -15,7 +15,7 @@ namespace FantasyLeague.App.Views
     /// <summary>
     /// Interaction logic for TabelaView.xaml
     /// </summary>
-    public partial class TabelaView : Window
+    public partial class TabelaView : UserControl
     {
         public TabelaView()
         {
