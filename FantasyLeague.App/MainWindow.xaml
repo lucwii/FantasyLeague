@@ -19,6 +19,9 @@
         <DataTemplate DataType="{x:Type vm:MojTimViewModel}">
             <views:MojTimView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TabelaViewModel}">
+            <views:TabelaView/>
+        </DataTemplate>
     </Window.Resources>
 
     <Grid>

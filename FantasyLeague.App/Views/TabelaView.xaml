@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="FantasyLeague.App.Views.TabelaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolUVidljivost"/>
+    </UserControl.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                        Visibility="{Binding JeAdmin, Converter={StaticResource BoolUVidljivost}}">
+                <TextBlock Text="Sistem bodovanja:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox ItemsSource="{Binding SistemiBodovanja}" SelectedItem="{Binding IzabraniSistem}" Width="120"/>
+                <Button Content="Sačuvaj" Command="{Binding SacuvajSistemCommand}" Padding="10,2" Margin="6,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="{Binding NazivLige}" FontSize="18" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Opis}" Foreground="Gray" Margin="0,4,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid ItemsSource="{Binding Redovi}" SelectedItem="{Binding IzabraniRed}"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Margin="0,0,12,0">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding JeMojTim}" Value="True">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Background" Value="#FFF4E0"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Mesto}" Width="40"/>
+                    <DataGridTextColumn Header="Tim" Binding="{Binding NazivTima}" Width="*"/>
+                    <DataGridTextColumn Header="Menadžer" Binding="{Binding Menadzer}" Width="*"/>
+                    <DataGridTextColumn Header="Poslednje kolo" Binding="{Binding PoslednjeKolo}" Width="100"/>
+                    <DataGridTextColumn Header="Ukupno" Binding="{Binding Ukupno}" Width="70"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <DockPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock DockPanel.Dock="Top" Text="{Binding NaslovDetalja}" FontSize="15" FontWeight="Bold"
+                           TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <DataGrid ItemsSource="{Binding BodoviTima}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Igrač" Binding="{Binding Igrac}" Width="*"/>
+                        <DataGridTextColumn Header="Poz." Binding="{Binding Pozicija}" Width="70"/>
+                        <DataGridCheckBoxColumn Header="Kap." Binding="{Binding JeKapiten}" Width="45"/>
+                        <DataGridTextColumn Header="Bodovi" Binding="{Binding Bodovi}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding PravilaBodovanja}" Foreground="Gray" TextWrapping="Wrap" Margin="0,12,0,0"/>
+    </Grid>
+</UserControl>
