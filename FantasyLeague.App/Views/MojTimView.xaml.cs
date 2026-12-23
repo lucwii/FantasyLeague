@@ -15,7 +15,7 @@ namespace FantasyLeague.App.Views
     /// <summary>
     /// Interaction logic for MojTimView.xaml
     /// </summary>
-    public partial class MojTimView : Window
+    public partial class MojTimView : UserControl
     {
         public MojTimView()
         {
