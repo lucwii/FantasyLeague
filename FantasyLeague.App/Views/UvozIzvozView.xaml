@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="FantasyLeague.App.Views.UvozIzvozView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolUVidljivost"/>
+    </UserControl.Resources>
+
+    <StackPanel Margin="16" MaxWidth="700" HorizontalAlignment="Left">
+        <TextBlock Text="Uvoz i izvoz igrača" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Text="Podržani formati su JSON i XML. Format se bira po ekstenziji fajla."
+                   TextWrapping="Wrap" Foreground="Gray" Margin="0,4,0,16"/>
+
+        <GroupBox Header="Izvoz" Padding="10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Sačuvaj sve igrače iz baze u .json ili .xml fajl." TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <Button Content="Izvezi igrače..." Command="{Binding IzveziCommand}" HorizontalAlignment="Left" Padding="12,4"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Uvoz" Padding="10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,8"
+                           Text="Dodaj igrače iz fajla. Igrači koji već postoje se preskaču, a neispravni redovi se prikazuju ispod."/>
+                <Button Content="Uvezi igrače..." Command="{Binding UveziCommand}" HorizontalAlignment="Left" Padding="12,4"/>
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,4,0,8"/>
+
+        <StackPanel Visibility="{Binding ImaGresaka, Converter={StaticResource BoolUVidljivost}}">
+            <TextBlock Text="Neispravni redovi (nisu uvezeni):" Foreground="DarkRed" Margin="0,0,0,4"/>
+            <ListBox ItemsSource="{Binding Greske}" MaxHeight="200"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
