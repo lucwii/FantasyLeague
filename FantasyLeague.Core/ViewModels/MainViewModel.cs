@@ -10,7 +10,8 @@ namespace FantasyLeague.Core.ViewModels
 
         public event Action? OdjavaZatrazena;
 
-        public MainViewModel(ISesija sesija, PocetnaViewModel pocetna, IgraciViewModel igraci, MojTimViewModel mojTim, TabelaViewModel tabela, KolaViewModel kola)
+        public MainViewModel(ISesija sesija, PocetnaViewModel pocetna, IgraciViewModel igraci, MojTimViewModel mojTim,
+                             TabelaViewModel tabela, KolaViewModel kola, UvozIzvozViewModel uvozIzvoz)
         {
             _sesija = sesija;
 
@@ -23,7 +24,10 @@ namespace FantasyLeague.Core.ViewModels
             };
 
             if (_sesija.JeAdmin)
+            {
                 Meni.Add(new StavkaMenija("Kola i učinak", kola));
+                Meni.Add(new StavkaMenija("Uvoz i izvoz", uvozIzvoz));
+            }
 
             OdjavaCommand = new RelayCommand(_ => Odjavi());
 
