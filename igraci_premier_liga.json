@@ -1,0 +1,842 @@
+[
+  {
+    "Ime": "David",
+    "Prezime": "Raya",
+    "Klub": "Arsenal",
+    "Pozicija": "Golman",
+    "Cena": 6.2
+  },
+  {
+    "Ime": "Gabriel",
+    "Prezime": "Magalhães",
+    "Klub": "Arsenal",
+    "Pozicija": "Odbrana",
+    "Cena": 8.3
+  },
+  {
+    "Ime": "William",
+    "Prezime": "Saliba",
+    "Klub": "Arsenal",
+    "Pozicija": "Odbrana",
+    "Cena": 5.9
+  },
+  {
+    "Ime": "Declan",
+    "Prezime": "Rice",
+    "Klub": "Arsenal",
+    "Pozicija": "Vezni",
+    "Cena": 7.4
+  },
+  {
+    "Ime": "Martin",
+    "Prezime": "Ødegaard",
+    "Klub": "Arsenal",
+    "Pozicija": "Vezni",
+    "Cena": 6.8
+  },
+  {
+    "Ime": "Kai",
+    "Prezime": "Havertz",
+    "Klub": "Arsenal",
+    "Pozicija": "Napad",
+    "Cena": 7.5
+  },
+  {
+    "Ime": "Zion",
+    "Prezime": "Suzuki",
+    "Klub": "Aston Villa",
+    "Pozicija": "Golman",
+    "Cena": 5.1
+  },
+  {
+    "Ime": "Matty",
+    "Prezime": "Cash",
+    "Klub": "Aston Villa",
+    "Pozicija": "Odbrana",
+    "Cena": 4.3
+  },
+  {
+    "Ime": "Pau",
+    "Prezime": "Torres",
+    "Klub": "Aston Villa",
+    "Pozicija": "Odbrana",
+    "Cena": 4.4
+  },
+  {
+    "Ime": "John",
+    "Prezime": "McGinn",
+    "Klub": "Aston Villa",
+    "Pozicija": "Vezni",
+    "Cena": 5.3
+  },
+  {
+    "Ime": "Boubacar",
+    "Prezime": "Kamara",
+    "Klub": "Aston Villa",
+    "Pozicija": "Vezni",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Nicolas",
+    "Prezime": "Jackson",
+    "Klub": "Aston Villa",
+    "Pozicija": "Napad",
+    "Cena": 7.0
+  },
+  {
+    "Ime": "Đorđe",
+    "Prezime": "Petrović",
+    "Klub": "Bournemouth",
+    "Pozicija": "Golman",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "James",
+    "Prezime": "Hill",
+    "Klub": "Bournemouth",
+    "Pozicija": "Odbrana",
+    "Cena": 6.0
+  },
+  {
+    "Ime": "Adrien",
+    "Prezime": "Truffert",
+    "Klub": "Bournemouth",
+    "Pozicija": "Odbrana",
+    "Cena": 5.4
+  },
+  {
+    "Ime": "Marcus",
+    "Prezime": "Tavernier",
+    "Klub": "Bournemouth",
+    "Pozicija": "Vezni",
+    "Cena": 6.8
+  },
+  {
+    "Ime": "Alex",
+    "Prezime": "Scott",
+    "Klub": "Bournemouth",
+    "Pozicija": "Vezni",
+    "Cena": 5.9
+  },
+  {
+    "Ime": "Álvaro",
+    "Prezime": "Rodríguez",
+    "Klub": "Bournemouth",
+    "Pozicija": "Napad",
+    "Cena": 6.0
+  },
+  {
+    "Ime": "Hákon",
+    "Prezime": "Valdimarsson",
+    "Klub": "Brentford",
+    "Pozicija": "Golman",
+    "Cena": 4.4
+  },
+  {
+    "Ime": "Kristoffer",
+    "Prezime": "Ajer",
+    "Klub": "Brentford",
+    "Pozicija": "Odbrana",
+    "Cena": 4.7
+  },
+  {
+    "Ime": "Michael",
+    "Prezime": "Kayode",
+    "Klub": "Brentford",
+    "Pozicija": "Odbrana",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Mikkel",
+    "Prezime": "Damsgaard",
+    "Klub": "Brentford",
+    "Pozicija": "Vezni",
+    "Cena": 5.2
+  },
+  {
+    "Ime": "Dango",
+    "Prezime": "Ouattara",
+    "Klub": "Brentford",
+    "Pozicija": "Vezni",
+    "Cena": 6.4
+  },
+  {
+    "Ime": "Igor",
+    "Prezime": "Thiago",
+    "Klub": "Brentford",
+    "Pozicija": "Napad",
+    "Cena": 7.9
+  },
+  {
+    "Ime": "Bart",
+    "Prezime": "Verbruggen",
+    "Klub": "Brighton",
+    "Pozicija": "Golman",
+    "Cena": 5.0
+  },
+  {
+    "Ime": "Maxim",
+    "Prezime": "De Cuyper",
+    "Klub": "Brighton",
+    "Pozicija": "Odbrana",
+    "Cena": 5.8
+  },
+  {
+    "Ime": "Luka",
+    "Prezime": "Vušković",
+    "Klub": "Brighton",
+    "Pozicija": "Odbrana",
+    "Cena": 5.6
+  },
+  {
+    "Ime": "Pascal",
+    "Prezime": "Groß",
+    "Klub": "Brighton",
+    "Pozicija": "Vezni",
+    "Cena": 6.4
+  },
+  {
+    "Ime": "Jack",
+    "Prezime": "Hinshelwood",
+    "Klub": "Brighton",
+    "Pozicija": "Vezni",
+    "Cena": 5.8
+  },
+  {
+    "Ime": "Georginio",
+    "Prezime": "Rutter",
+    "Klub": "Brighton",
+    "Pozicija": "Napad",
+    "Cena": 5.1
+  },
+  {
+    "Ime": "Emiliano",
+    "Prezime": "Martínez",
+    "Klub": "Chelsea",
+    "Pozicija": "Golman",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Maxence",
+    "Prezime": "Lacroix",
+    "Klub": "Chelsea",
+    "Pozicija": "Odbrana",
+    "Cena": 5.8
+  },
+  {
+    "Ime": "Josh",
+    "Prezime": "Acheampong",
+    "Klub": "Chelsea",
+    "Pozicija": "Odbrana",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Cole",
+    "Prezime": "Palmer",
+    "Klub": "Chelsea",
+    "Pozicija": "Vezni",
+    "Cena": 9.5
+  },
+  {
+    "Ime": "Moisés",
+    "Prezime": "Caicedo",
+    "Klub": "Chelsea",
+    "Pozicija": "Vezni",
+    "Cena": 5.3
+  },
+  {
+    "Ime": "João",
+    "Prezime": "Pedro",
+    "Klub": "Chelsea",
+    "Pozicija": "Napad",
+    "Cena": 7.5
+  },
+  {
+    "Ime": "Carl",
+    "Prezime": "Rushworth",
+    "Klub": "Coventry City",
+    "Pozicija": "Golman",
+    "Cena": 4.4
+  },
+  {
+    "Ime": "Bobby",
+    "Prezime": "Thomas",
+    "Klub": "Coventry City",
+    "Pozicija": "Odbrana",
+    "Cena": 3.9
+  },
+  {
+    "Ime": "Milan",
+    "Prezime": "van Ewijk",
+    "Klub": "Coventry City",
+    "Pozicija": "Odbrana",
+    "Cena": 3.8
+  },
+  {
+    "Ime": "Jack",
+    "Prezime": "Rudoni",
+    "Klub": "Coventry City",
+    "Pozicija": "Vezni",
+    "Cena": 5.1
+  },
+  {
+    "Ime": "Gustavo",
+    "Prezime": "Hamer",
+    "Klub": "Coventry City",
+    "Pozicija": "Vezni",
+    "Cena": 5.2
+  },
+  {
+    "Ime": "Brandon",
+    "Prezime": "Thomas-Asante",
+    "Klub": "Coventry City",
+    "Pozicija": "Napad",
+    "Cena": 5.0
+  },
+  {
+    "Ime": "Dean",
+    "Prezime": "Henderson",
+    "Klub": "Crystal Palace",
+    "Pozicija": "Golman",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Chris",
+    "Prezime": "Richards",
+    "Klub": "Crystal Palace",
+    "Pozicija": "Odbrana",
+    "Cena": 4.8
+  },
+  {
+    "Ime": "Axel",
+    "Prezime": "Disasi",
+    "Klub": "Crystal Palace",
+    "Pozicija": "Odbrana",
+    "Cena": 4.4
+  },
+  {
+    "Ime": "Adam",
+    "Prezime": "Wharton",
+    "Klub": "Crystal Palace",
+    "Pozicija": "Vezni",
+    "Cena": 5.2
+  },
+  {
+    "Ime": "Yeremy",
+    "Prezime": "Pino",
+    "Klub": "Crystal Palace",
+    "Pozicija": "Vezni",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Jean-Philippe",
+    "Prezime": "Mateta",
+    "Klub": "Crystal Palace",
+    "Pozicija": "Napad",
+    "Cena": 6.4
+  },
+  {
+    "Ime": "Jordan",
+    "Prezime": "Pickford",
+    "Klub": "Everton",
+    "Pozicija": "Golman",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "James",
+    "Prezime": "Tarkowski",
+    "Klub": "Everton",
+    "Pozicija": "Odbrana",
+    "Cena": 6.1
+  },
+  {
+    "Ime": "Jarrad",
+    "Prezime": "Branthwaite",
+    "Klub": "Everton",
+    "Pozicija": "Odbrana",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Kiernan",
+    "Prezime": "Dewsbury-Hall",
+    "Klub": "Everton",
+    "Pozicija": "Vezni",
+    "Cena": 6.7
+  },
+  {
+    "Ime": "Jack",
+    "Prezime": "Grealish",
+    "Klub": "Everton",
+    "Pozicija": "Vezni",
+    "Cena": 6.5
+  },
+  {
+    "Ime": "Thierno",
+    "Prezime": "Barry",
+    "Klub": "Everton",
+    "Pozicija": "Napad",
+    "Cena": 5.7
+  },
+  {
+    "Ime": "Bernd",
+    "Prezime": "Leno",
+    "Klub": "Fulham",
+    "Pozicija": "Golman",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Joachim",
+    "Prezime": "Andersen",
+    "Klub": "Fulham",
+    "Pozicija": "Odbrana",
+    "Cena": 5.0
+  },
+  {
+    "Ime": "Calvin",
+    "Prezime": "Bassey",
+    "Klub": "Fulham",
+    "Pozicija": "Odbrana",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Alex",
+    "Prezime": "Iwobi",
+    "Klub": "Fulham",
+    "Pozicija": "Vezni",
+    "Cena": 5.4
+  },
+  {
+    "Ime": "Sander",
+    "Prezime": "Berge",
+    "Klub": "Fulham",
+    "Pozicija": "Vezni",
+    "Cena": 4.8
+  },
+  {
+    "Ime": "Rodrigo",
+    "Prezime": "Muniz",
+    "Klub": "Fulham",
+    "Pozicija": "Napad",
+    "Cena": 5.3
+  },
+  {
+    "Ime": "Konstantinos",
+    "Prezime": "Tzolakis",
+    "Klub": "Hull City",
+    "Pozicija": "Golman",
+    "Cena": 4.7
+  },
+  {
+    "Ime": "Semi",
+    "Prezime": "Ajayi",
+    "Klub": "Hull City",
+    "Pozicija": "Odbrana",
+    "Cena": 4.2
+  },
+  {
+    "Ime": "John",
+    "Prezime": "Egan",
+    "Klub": "Hull City",
+    "Pozicija": "Odbrana",
+    "Cena": 3.9
+  },
+  {
+    "Ime": "Mohamed",
+    "Prezime": "Belloumi",
+    "Klub": "Hull City",
+    "Pozicija": "Vezni",
+    "Cena": 5.0
+  },
+  {
+    "Ime": "Regan",
+    "Prezime": "Slater",
+    "Klub": "Hull City",
+    "Pozicija": "Vezni",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Oliver",
+    "Prezime": "McBurnie",
+    "Klub": "Hull City",
+    "Pozicija": "Napad",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Christian",
+    "Prezime": "Walton",
+    "Klub": "Ipswich Town",
+    "Pozicija": "Golman",
+    "Cena": 4.4
+  },
+  {
+    "Ime": "Leif",
+    "Prezime": "Davis",
+    "Klub": "Ipswich Town",
+    "Pozicija": "Odbrana",
+    "Cena": 3.9
+  },
+  {
+    "Ime": "Dara",
+    "Prezime": "O'Shea",
+    "Klub": "Ipswich Town",
+    "Pozicija": "Odbrana",
+    "Cena": 3.9
+  },
+  {
+    "Ime": "Julio",
+    "Prezime": "Enciso",
+    "Klub": "Ipswich Town",
+    "Pozicija": "Vezni",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Saša",
+    "Prezime": "Lukić",
+    "Klub": "Ipswich Town",
+    "Pozicija": "Vezni",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Zian",
+    "Prezime": "Flemming",
+    "Klub": "Ipswich Town",
+    "Pozicija": "Napad",
+    "Cena": 5.4
+  },
+  {
+    "Ime": "James",
+    "Prezime": "Trafford",
+    "Klub": "Leeds United",
+    "Pozicija": "Golman",
+    "Cena": 5.2
+  },
+  {
+    "Ime": "Tarik",
+    "Prezime": "Muharemović",
+    "Klub": "Leeds United",
+    "Pozicija": "Odbrana",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Jayden",
+    "Prezime": "Bogle",
+    "Klub": "Leeds United",
+    "Pozicija": "Odbrana",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Harry",
+    "Prezime": "Wilson",
+    "Klub": "Leeds United",
+    "Pozicija": "Vezni",
+    "Cena": 6.1
+  },
+  {
+    "Ime": "Ao",
+    "Prezime": "Tanaka",
+    "Klub": "Leeds United",
+    "Pozicija": "Vezni",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Dominic",
+    "Prezime": "Calvert-Lewin",
+    "Klub": "Leeds United",
+    "Pozicija": "Napad",
+    "Cena": 6.5
+  },
+  {
+    "Ime": "Alisson",
+    "Prezime": "Becker",
+    "Klub": "Liverpool",
+    "Pozicija": "Golman",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Virgil",
+    "Prezime": "van Dijk",
+    "Klub": "Liverpool",
+    "Pozicija": "Odbrana",
+    "Cena": 6.4
+  },
+  {
+    "Ime": "Miloš",
+    "Prezime": "Kerkez",
+    "Klub": "Liverpool",
+    "Pozicija": "Odbrana",
+    "Cena": 5.2
+  },
+  {
+    "Ime": "Florian",
+    "Prezime": "Wirtz",
+    "Klub": "Liverpool",
+    "Pozicija": "Vezni",
+    "Cena": 8.1
+  },
+  {
+    "Ime": "Dominik",
+    "Prezime": "Szoboszlai",
+    "Klub": "Liverpool",
+    "Pozicija": "Vezni",
+    "Cena": 6.9
+  },
+  {
+    "Ime": "Alexander",
+    "Prezime": "Isak",
+    "Klub": "Liverpool",
+    "Pozicija": "Napad",
+    "Cena": 9.2
+  },
+  {
+    "Ime": "Gianluigi",
+    "Prezime": "Donnarumma",
+    "Klub": "Manchester City",
+    "Pozicija": "Golman",
+    "Cena": 5.3
+  },
+  {
+    "Ime": "Joško",
+    "Prezime": "Gvardiol",
+    "Klub": "Manchester City",
+    "Pozicija": "Odbrana",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "Marc",
+    "Prezime": "Guéhi",
+    "Klub": "Manchester City",
+    "Pozicija": "Odbrana",
+    "Cena": 5.9
+  },
+  {
+    "Ime": "Jérémy",
+    "Prezime": "Doku",
+    "Klub": "Manchester City",
+    "Pozicija": "Vezni",
+    "Cena": 7.4
+  },
+  {
+    "Ime": "Antoine",
+    "Prezime": "Semenyo",
+    "Klub": "Manchester City",
+    "Pozicija": "Vezni",
+    "Cena": 8.1
+  },
+  {
+    "Ime": "Erling",
+    "Prezime": "Haaland",
+    "Klub": "Manchester City",
+    "Pozicija": "Napad",
+    "Cena": 15.0
+  },
+  {
+    "Ime": "Senne",
+    "Prezime": "Lammens",
+    "Klub": "Manchester United",
+    "Pozicija": "Golman",
+    "Cena": 4.7
+  },
+  {
+    "Ime": "Diogo",
+    "Prezime": "Dalot",
+    "Klub": "Manchester United",
+    "Pozicija": "Odbrana",
+    "Cena": 4.6
+  },
+  {
+    "Ime": "Harry",
+    "Prezime": "Maguire",
+    "Klub": "Manchester United",
+    "Pozicija": "Odbrana",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Bruno",
+    "Prezime": "Fernandes",
+    "Klub": "Manchester United",
+    "Pozicija": "Vezni",
+    "Cena": 11.7
+  },
+  {
+    "Ime": "Bryan",
+    "Prezime": "Mbeumo",
+    "Klub": "Manchester United",
+    "Pozicija": "Vezni",
+    "Cena": 7.5
+  },
+  {
+    "Ime": "Benjamin",
+    "Prezime": "Šeško",
+    "Klub": "Manchester United",
+    "Pozicija": "Napad",
+    "Cena": 6.8
+  },
+  {
+    "Ime": "Lukáš",
+    "Prezime": "Horníček",
+    "Klub": "Newcastle United",
+    "Pozicija": "Golman",
+    "Cena": 5.0
+  },
+  {
+    "Ime": "Malick",
+    "Prezime": "Thiaw",
+    "Klub": "Newcastle United",
+    "Pozicija": "Odbrana",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Dan",
+    "Prezime": "Burn",
+    "Klub": "Newcastle United",
+    "Pozicija": "Odbrana",
+    "Cena": 4.8
+  },
+  {
+    "Ime": "Harvey",
+    "Prezime": "Barnes",
+    "Klub": "Newcastle United",
+    "Pozicija": "Vezni",
+    "Cena": 6.6
+  },
+  {
+    "Ime": "Lewis",
+    "Prezime": "Miley",
+    "Klub": "Newcastle United",
+    "Pozicija": "Vezni",
+    "Cena": 5.5
+  },
+  {
+    "Ime": "William",
+    "Prezime": "Osula",
+    "Klub": "Newcastle United",
+    "Pozicija": "Napad",
+    "Cena": 5.8
+  },
+  {
+    "Ime": "Matz",
+    "Prezime": "Sels",
+    "Klub": "Nottingham Forest",
+    "Pozicija": "Golman",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Nikola",
+    "Prezime": "Milenković",
+    "Klub": "Nottingham Forest",
+    "Pozicija": "Odbrana",
+    "Cena": 5.4
+  },
+  {
+    "Ime": "Daniel",
+    "Prezime": "Muñoz",
+    "Klub": "Nottingham Forest",
+    "Pozicija": "Odbrana",
+    "Cena": 5.2
+  },
+  {
+    "Ime": "Morgan",
+    "Prezime": "Gibbs-White",
+    "Klub": "Nottingham Forest",
+    "Pozicija": "Vezni",
+    "Cena": 8.0
+  },
+  {
+    "Ime": "Dan",
+    "Prezime": "Ndoye",
+    "Klub": "Nottingham Forest",
+    "Pozicija": "Vezni",
+    "Cena": 5.4
+  },
+  {
+    "Ime": "Chris",
+    "Prezime": "Wood",
+    "Klub": "Nottingham Forest",
+    "Pozicija": "Napad",
+    "Cena": 5.6
+  },
+  {
+    "Ime": "Robin",
+    "Prezime": "Roefs",
+    "Klub": "Sunderland",
+    "Pozicija": "Golman",
+    "Cena": 4.8
+  },
+  {
+    "Ime": "Nordi",
+    "Prezime": "Mukiele",
+    "Klub": "Sunderland",
+    "Pozicija": "Odbrana",
+    "Cena": 5.3
+  },
+  {
+    "Ime": "Trai",
+    "Prezime": "Hume",
+    "Klub": "Sunderland",
+    "Pozicija": "Odbrana",
+    "Cena": 4.1
+  },
+  {
+    "Ime": "Noah",
+    "Prezime": "Sadiki",
+    "Klub": "Sunderland",
+    "Pozicija": "Vezni",
+    "Cena": 4.7
+  },
+  {
+    "Ime": "Nilson",
+    "Prezime": "Angulo",
+    "Klub": "Sunderland",
+    "Pozicija": "Vezni",
+    "Cena": 4.9
+  },
+  {
+    "Ime": "Brian",
+    "Prezime": "Brobbey",
+    "Klub": "Sunderland",
+    "Pozicija": "Napad",
+    "Cena": 5.6
+  },
+  {
+    "Ime": "Antonín",
+    "Prezime": "Kinský",
+    "Klub": "Tottenham",
+    "Pozicija": "Golman",
+    "Cena": 4.5
+  },
+  {
+    "Ime": "Micky",
+    "Prezime": "van de Ven",
+    "Klub": "Tottenham",
+    "Pozicija": "Odbrana",
+    "Cena": 5.0
+  },
+  {
+    "Ime": "Pedro",
+    "Prezime": "Porro",
+    "Klub": "Tottenham",
+    "Pozicija": "Odbrana",
+    "Cena": 5.3
+  },
+  {
+    "Ime": "James",
+    "Prezime": "Maddison",
+    "Klub": "Tottenham",
+    "Pozicija": "Vezni",
+    "Cena": 6.2
+  },
+  {
+    "Ime": "Mohammed",
+    "Prezime": "Kudus",
+    "Klub": "Tottenham",
+    "Pozicija": "Vezni",
+    "Cena": 6.4
+  },
+  {
+    "Ime": "Dominic",
+    "Prezime": "Solanke",
+    "Klub": "Tottenham",
+    "Pozicija": "Napad",
+    "Cena": 5.8
+  }
+]
