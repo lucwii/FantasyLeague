@@ -15,7 +15,8 @@ namespace FantasyLeague.Tests
             var mojTim = new MojTimViewModel(new LazniTimServis(new LazniIgracServis().Lista),
                                              new LazniIgracServis(), new LazniDialogServis(), sesija);
             var kola = new KolaViewModel(new LazniKoloServis(), new LazniDialogServis(), sesija);
-            var tabela = new TabelaViewModel(new LazniTabelaServis(), new LazniDialogServis(), sesija);
+            var tabela = new TabelaViewModel(new LazniTabelaServis(), new LazniDialogServis(), sesija,
+                                 new LazniPdfIzvestaj(), new LazniFajlDialog());
             var uvoz = new UvozIzvozViewModel(new LazniUvozIzvozServis(), new LazniFajlDialog(), new LazniDialogServis());
             var main = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraci, mojTim, tabela, kola, uvoz); 
             return (main, igraci, sesija);

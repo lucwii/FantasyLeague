@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using FantasyLeague.Core.Models;
 using FantasyLeague.Core.Services;
@@ -12,17 +13,24 @@ namespace FantasyLeague.Core.ViewModels
         private readonly ITabelaServis _servis;
         private readonly IDialogServis _dialog;
         private readonly ISesija _sesija;
+        private readonly IPdfIzvestaj _pdf;
+        private readonly IFajlDialogServis _fajlDialog;
 
         private Liga? _liga;
+        private int _brojZavrsenihKola;
 
-        public TabelaViewModel(ITabelaServis servis, IDialogServis dialog, ISesija sesija)
+        public TabelaViewModel(ITabelaServis servis, IDialogServis dialog, ISesija sesija,
+                               IPdfIzvestaj pdf, IFajlDialogServis fajlDialog)
         {
             _servis = servis;
             _dialog = dialog;
             _sesija = sesija;
+            _pdf = pdf;
+            _fajlDialog = fajlDialog;
 
             SacuvajSistemCommand = new RelayCommand(_ => SacuvajSistem(),
                 _ => JeAdmin && _liga != null && IzabraniSistem != _liga.SistemBodovanja);
+            SacuvajPdfCommand = new RelayCommand(_ => SacuvajPdf(), _ => Redovi.Count > 0);
         }
 
         public bool JeAdmin => _sesija.JeAdmin;
@@ -85,6 +93,7 @@ namespace FantasyLeague.Core.ViewModels
         }
 
         public RelayCommand SacuvajSistemCommand { get; }
+        public RelayCommand SacuvajPdfCommand { get; }
 
         public override void Aktiviraj() => Ucitaj();
 
@@ -95,7 +104,7 @@ namespace FantasyLeague.Core.ViewModels
                 int? prethodniTim = IzabraniRed?.TimId;
 
                 _liga = _servis.VratiPodrazumevanuLigu();
-                int brojKola = _servis.BrojZavrsenihKola();
+                _brojZavrsenihKola = _servis.BrojZavrsenihKola();
                 var sistem = FabrikaBodovanja.Napravi(_liga.SistemBodovanja);
 
                 int mojId = _sesija.TrenutniKorisnik?.Id ?? 0;
@@ -105,9 +114,9 @@ namespace FantasyLeague.Core.ViewModels
 
                 Redovi = new ObservableCollection<RedTabele>(redovi);
 
-                Opis = brojKola == 0
+                Opis = _brojZavrsenihKola == 0
                     ? $"Bodovanje: {sistem.Naziv} · još nema završenih kola (boduju se tek kad admin zaključa kolo)."
-                    : $"Bodovanje: {sistem.Naziv} · završenih kola: {brojKola} · timova: {redovi.Count}";
+                    : $"Bodovanje: {sistem.Naziv} · završenih kola: {_brojZavrsenihKola} · timova: {redovi.Count}";
                 PravilaBodovanja = sistem.Opis;
 
                 OnPropertyChanged(nameof(NazivLige));
@@ -117,6 +126,7 @@ namespace FantasyLeague.Core.ViewModels
                               ?? Redovi.FirstOrDefault(r => r.JeMojTim);
                 UcitajDetalje();
                 SacuvajSistemCommand.OsveziMozeLi();
+                SacuvajPdfCommand.OsveziMozeLi();
             }
             catch (ValidacijaException ex)
             {
@@ -163,6 +173,42 @@ namespace FantasyLeague.Core.ViewModels
             catch (Exception)
             {
                 _dialog.PrikaziGresku("Došlo je do greške pri promeni sistema bodovanja.");
+            }
+        }
+
+        private void SacuvajPdf()
+        {
+            if (_liga == null) return;
+
+            var putanja = _fajlDialog.IzaberiFajlZaPdf($"izvestaj_{DateTime.Now:yyyy-MM-dd}");
+            if (putanja == null) return;  
+
+            var sistem = FabrikaBodovanja.Napravi(_liga.SistemBodovanja);
+            var podaci = new IzvestajPodaci
+            {
+                NazivLige = _liga.Naziv,
+                Napravio = _sesija.TrenutniKorisnik?.KorisnickoIme ?? string.Empty,
+                Datum = DateTime.Now,
+                SistemBodovanja = sistem.Naziv,
+                PravilaBodovanja = sistem.Opis,
+                BrojZavrsenihKola = _brojZavrsenihKola,
+                Tabela = Redovi.ToList(),
+                NazivTima = IzabraniRed?.NazivTima,
+                BodoviTima = BodoviTima.ToList()
+            };
+
+            try
+            {
+                _pdf.Sacuvaj(putanja, podaci);
+                _dialog.PrikaziInfo($"Izveštaj je sačuvan u fajl {Path.GetFileName(putanja)}.");
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                _dialog.PrikaziGresku("PDF ne može da se sačuva. Proveri da fajl nije otvoren u drugom programu i da imaš pravo upisa u taj folder.");
+            }
+            catch (Exception)
+            {
+                _dialog.PrikaziGresku("Došlo je do greške pri pravljenju PDF izveštaja.");
             }
         }
     }

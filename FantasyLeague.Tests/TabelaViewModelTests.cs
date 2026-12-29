@@ -30,6 +30,12 @@ namespace FantasyLeague.Tests
         }
     }
 
+    public class LazniPdfIzvestaj : IPdfIzvestaj
+    {
+        public IzvestajPodaci? Podaci;
+        public void Sacuvaj(string putanja, IzvestajPodaci podaci) => Podaci = podaci;
+    }
+
     public class TabelaViewModelTests
     {
         private static TabelaViewModel Napravi(Uloga uloga, LazniTabelaServis servis)
@@ -38,7 +44,7 @@ namespace FantasyLeague.Tests
             sesija.Prijavi(new Korisnik { Id = 7, KorisnickoIme = "marko", Uloga = uloga });
             var dialog = new LazniDialogServis { OdgovorNaPotvrdu = true };
 
-            var vm = new TabelaViewModel(servis, dialog, sesija);
+            var vm = new TabelaViewModel(servis, dialog, sesija, new LazniPdfIzvestaj(), new LazniFajlDialog()); 
             vm.Aktiviraj();
             return vm;
         }
@@ -76,6 +82,37 @@ namespace FantasyLeague.Tests
 
             Assert.Equal(TipBodovanja.SamoGolovi, servis.PromenjenNa);
             Assert.Contains("Samo golovi", vm.Opis);
+        }
+
+        [Fact]
+        public void SacuvajPdf_SaljePodatkeSaEkrana()
+        {
+            var sesija = new LaznaSesija();
+            sesija.Prijavi(new Korisnik { Id = 7, KorisnickoIme = "marko", Uloga = Uloga.Menadzer });
+            var pdf = new LazniPdfIzvestaj();
+            var vm = new TabelaViewModel(new LazniTabelaServis(), new LazniDialogServis(), sesija,
+                                         pdf, new LazniFajlDialog { Putanja = "izvestaj.pdf" });
+            vm.Aktiviraj();
+
+            vm.SacuvajPdfCommand.Execute(null);
+
+            Assert.NotNull(pdf.Podaci);
+            Assert.Equal(2, pdf.Podaci!.Tabela.Count);
+            Assert.Equal("Marko FC", pdf.Podaci.NazivTima);
+            Assert.Equal("marko", pdf.Podaci.Napravio);
+        }
+
+        [Fact]
+        public void SacuvajPdf_Odustajanje_NePraviIzvestaj()
+        {
+            var pdf = new LazniPdfIzvestaj();
+            var vm = new TabelaViewModel(new LazniTabelaServis(), new LazniDialogServis(), new LaznaSesija(),
+                                         pdf, new LazniFajlDialog { Putanja = null });
+            vm.Aktiviraj();
+
+            vm.SacuvajPdfCommand.Execute(null);
+
+            Assert.Null(pdf.Podaci);
         }
     }
 }

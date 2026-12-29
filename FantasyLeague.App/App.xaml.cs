@@ -50,7 +50,8 @@ namespace FantasyLeague.App
             var igraciVm = new IgraciViewModel(new IgracServis(), new WpfDialogServis(), sesija);
             var kolaVm = new KolaViewModel(new KoloServis(), new WpfDialogServis(), sesija);
             var mojTimVm = new MojTimViewModel(new TimServis(), new IgracServis(), new WpfDialogServis(), sesija);
-            var tabelaVm = new TabelaViewModel(new TabelaServis(), new WpfDialogServis(), sesija);
+            var tabelaVm = new TabelaViewModel(new TabelaServis(), new WpfDialogServis(), sesija,
+                                               new PdfIzvestaj(), new WpfFajlDialogServis());
             var uvozVm = new UvozIzvozViewModel(new UvozIzvozServis(new IgracServis()), new WpfFajlDialogServis(), new WpfDialogServis());
             var mainVm = new MainViewModel(sesija, new PocetnaViewModel(sesija), igraciVm, mojTimVm, tabelaVm, kolaVm, uvozVm); 
             var prozor = new MainWindow { DataContext = mainVm };
