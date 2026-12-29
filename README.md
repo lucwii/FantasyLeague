@@ -12,6 +12,7 @@ Projekat je urađen za predmet **Dizajn i razvoj softvera**.
 - pregled, pretraga i filtriranje igrača
 - pravljenje tima, dodavanje i uklanjanje igrača, izbor kapitena
 - pregled tabele lige i bodova po igračima
+- čuvanje PDF izveštaja sa tabelom lige i sastavom tima
 
 **Administrator** može sve što i menadžer, a uz to:
 
@@ -51,6 +52,7 @@ Projekat je urađen za predmet **Dizajn i razvoj softvera**.
 - Entity Framework Core 10 i SQLite
 - System.Text.Json i XmlSerializer
 - xUnit
+- QuestPDF (Community licenca)
 
 ## Struktura projekta
 
