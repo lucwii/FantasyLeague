@@ -4,5 +4,6 @@
     {
         string? IzaberiFajlZaUvoz();
         string? IzaberiFajlZaIzvoz(string predlozenoIme);
+        string? IzaberiFajlZaPdf(string predlozenoIme);
     }
 }

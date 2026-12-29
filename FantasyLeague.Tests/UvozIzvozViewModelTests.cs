@@ -9,6 +9,7 @@ namespace FantasyLeague.Tests
         public string? Putanja; 
         public string? IzaberiFajlZaUvoz() => Putanja;
         public string? IzaberiFajlZaIzvoz(string predlozenoIme) => Putanja;
+        public string? IzaberiFajlZaPdf(string predlozenoIme) => Putanja;
     }
 
     public class LazniUvozIzvozServis : IUvozIzvozServis

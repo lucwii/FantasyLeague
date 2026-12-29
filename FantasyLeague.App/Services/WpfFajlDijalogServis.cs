@@ -31,5 +31,19 @@ namespace FantasyLeague.App.Services
 
             return dijalog.ShowDialog() == true ? dijalog.FileName : null;
         }
+
+        public string? IzaberiFajlZaPdf(string predlozenoIme)
+        {
+            var dijalog = new SaveFileDialog
+            {
+                Title = "Čuvanje PDF izveštaja",
+                Filter = "PDF dokument (*.pdf)|*.pdf",
+                FileName = predlozenoIme,
+                DefaultExt = ".pdf",
+                AddExtension = true
+            };
+
+            return dijalog.ShowDialog() == true ? dijalog.FileName : null;
+        }
     }
 }
