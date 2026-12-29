@@ -1,0 +1,32 @@
+name: Build i testovi
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Preuzimanje koda
+        uses: actions/checkout@v7
+
+      - name: Instalacija .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Preuzimanje paketa
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Testovi
+        run: dotnet test --no-build --configuration Release
