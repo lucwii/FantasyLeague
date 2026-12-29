@@ -1,6 +1,7 @@
 <Solution>
-  <Folder Name="/Podaci/">
-    <File Path="igraci_premier_liga.json" />
+  <Folder Name="/Podaci/" />
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
   </Folder>
   <Project Path="FantasyLeague.App/FantasyLeague.App.csproj" />
   <Project Path="FantasyLeague.Core/FantasyLeague.Core.csproj" />
