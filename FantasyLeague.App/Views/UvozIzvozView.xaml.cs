@@ -15,7 +15,7 @@ namespace FantasyLeague.App.Views
     /// <summary>
     /// Interaction logic for UvozIzvozView.xaml
     /// </summary>
-    public partial class UvozIzvozView : Window
+    public partial class UvozIzvozView : UserControl
     {
         public UvozIzvozView()
         {
